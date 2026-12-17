@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Burnrate: what should your LLM bill actually be?
 
-## Getting Started
+Burnrate is a free web app from the fictional company Meterline. An engineer or founder describes their LLM workload in plain English (or fills a form), and gets a sourced cost breakdown: what they spend today, which cheaper models meet their quality bar, which pricing levers (caching, batch, routing) they are missing, and what they could save. Each report has a public share link with a preview image, and high-savings users are offered a call with Meterline.
 
-First, run the development server:
+**Live demo:** TODO(owner): add deployed URL
+**Demo video:** TODO(owner): add link
+
+## Screenshots
+
+| Landing and form | AI intake falls back cleanly |
+|---|---|
+| ![Landing](docs/screenshots/01-landing-form.png) | ![Fallback](docs/screenshots/02-intake-fallback.png) |
+
+| Report headline | Full report | Mobile |
+|---|---|---|
+| ![Report](docs/screenshots/03-report-top.png) | ![Full](docs/screenshots/04-report-full.png) | ![Mobile](docs/screenshots/05-report-mobile.png) |
+
+## Quick start
+
+Requires Node 22 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local     # every variable is optional for a local demo
+ALLOW_MEMORY_STORE=true npm run dev   # keeps reports in memory when Supabase is not set up
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. With no `OPENAI_API_KEY` the plain-English box says AI intake is off and the form works as normal.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test               # unit and API tests
+npm run lint
+npm run type-check
+npm run test:e2e       # Playwright
+npm run build
+npm run docs:generate  # rebuild PRICING_SOURCES.md and MODEL_TIERS.md from the catalog
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Deploy
 
-## Learn More
+1. Create a Supabase project and run `supabase/migrations/0001_init.sql` in the SQL editor.
+2. Import the repo into Vercel (or any Node host). Set the variables below. Do **not** set `ALLOW_MEMORY_STORE`.
+3. Set `NEXT_PUBLIC_APP_URL` to the deployed origin, so share links and Open Graph images are absolute.
+4. For email, verify a domain in Resend and set `EMAIL_FROM`.
 
-To learn more about Next.js, take a look at the following resources:
+### Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Required | Purpose |
+|---|---|---|
+| `OPENAI_API_KEY` | no | Plain-English intake. Without it the form still works |
+| `INTAKE_MODEL` | no | Intake model, default `gpt-6-luna` |
+| `LLM_DAILY_CAP_USD` | no | Hard daily spend cap, default 2, never above 5 |
+| `NEXT_PUBLIC_SUPABASE_URL` | production | Postgres project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | production | Server-only key; never exposed to the browser |
+| `RESEND_API_KEY` | no | Transactional email |
+| `EMAIL_FROM` | no | Sender, must be on a verified domain |
+| `NEXT_PUBLIC_APP_URL` | production | Public origin for share links |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Decisions
 
-## Deploy on Vercel
+1. **Deterministic engine, LLM only for intake.** The brief wants AI where it helps. Parsing "40k chats a month" is exactly that; arithmetic is not. The engine is a pure function, so every number is testable and explainable, and the AI can fail without breaking the product.
+2. **Levers applied in a fixed order as states, not as separate percentages.** Downgrade, route, cache, batch, then the Meterline commit. Each saving is the difference between two full cost calculations, so the parts always add to the whole. Trade-off: the attribution between levers depends on the order, and I chose the order a team would actually do the work in.
+3. **Show Meterline's 20% separately from savings you can get alone.** The "already efficient" gate uses only the savings without Meterline. Trade-off: headline numbers are less dramatic, but the tool stays honest enough that people share it.
+4. **Hard spend cap in the database, per-IP limits in memory.** The in-memory limiter is a speed bump on serverless; the Postgres ledger is the real guarantee that the key cannot cost more than $5 a day. Trade-off: a determined attacker can exhaust the day's budget and turn AI intake off for everyone until midnight UTC, which degrades to the manual form instead of costing money.
+5. **Plain HTML bars instead of a chart library.** The only chart is five bars. Hand-built, it costs no JavaScript, reads correctly in a screen reader, and keeps mobile performance near 100. Trade-off: no hover tooltips.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project docs
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[ARCHITECTURE](ARCHITECTURE.md) · [BUILD_LOG](BUILD_LOG.md) · [RETRO](RETRO.md) · [TESTS](TESTS.md) · [PRICING_SOURCES](PRICING_SOURCES.md) · [MODEL_TIERS](MODEL_TIERS.md) · [PROMPTS](PROMPTS.md) · [GTM](GTM.md) · [UNIT_ECONOMICS](UNIT_ECONOMICS.md) · [CUSTOMER_CONVERSATIONS](CUSTOMER_CONVERSATIONS.md) · [LANDING_COPY](LANDING_COPY.md) · [METRICS](METRICS.md)
+
+Meterline is a fictional company created for this assignment.
