@@ -49,6 +49,15 @@ export interface IntakeDeps {
 
 const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
 
+/** Some providers wrap JSON in a markdown fence or add a sentence around it. */
+function extractJson(content: string): string {
+  const t = content.trim();
+  if (t.startsWith("{")) return t;
+  const a = t.indexOf("{");
+  const b = t.lastIndexOf("}");
+  return a >= 0 && b > a ? t.slice(a, b + 1) : t;
+}
+
 function fail(reason: IntakeFailure): IntakeOutcome {
   return { ok: false, reason, message: MESSAGES[reason] };
 }
@@ -66,30 +75,33 @@ export async function runIntake(description: string, deps: IntakeDeps): Promise<
 
   const modelName =
     deps.model ?? process.env.INTAKE_MODEL ?? (geminiOnly ? "gemini-3.6-flash" : "gpt-6-luna");
-  const priced = getModel(modelName);
-  // Unknown model: assume expensive so the cap still protects us.
-  const inPrice = priced?.inputPerM ?? 5;
-  const outPrice = priced?.outputPerM ?? 25;
-  const approxInputTokens = Math.ceil((INTAKE_SYSTEM_PROMPT.length + text.length) / 3);
-  const worst = worstCaseCostUsd(approxInputTokens, MAX_OUTPUT_TOKENS, inPrice, outPrice);
-
-  const reservation = await reserveSpend(deps.ledger, worst, deps.dailyCapUsd);
-  if (!reservation.ok) return fail("daily_cap");
-
-  const doFetch = deps.fetchImpl ?? fetch;
   const base = (
     deps.baseUrl ??
     process.env.OPENAI_BASE_URL ??
     (geminiOnly ? GEMINI_BASE_URL : "https://api.openai.com/v1")
   ).replace(/\/$/, "");
   const isGemini = base.includes("generativelanguage.googleapis.com");
+  // Gemini counts its hidden thinking tokens against the output limit, so it needs more headroom
+  // or the JSON gets cut off mid-object. The cap below still reserves the worst case.
+  const outputBudget = isGemini ? MAX_OUTPUT_TOKENS * 3 : MAX_OUTPUT_TOKENS;
+  const priced = getModel(modelName);
+  // Unknown model: assume expensive so the cap still protects us.
+  const inPrice = priced?.inputPerM ?? 5;
+  const outPrice = priced?.outputPerM ?? 25;
+  const approxInputTokens = Math.ceil((INTAKE_SYSTEM_PROMPT.length + text.length) / 3);
+  const worst = worstCaseCostUsd(approxInputTokens, outputBudget, inPrice, outPrice);
+
+  const reservation = await reserveSpend(deps.ledger, worst, deps.dailyCapUsd);
+  if (!reservation.ok) return fail("daily_cap");
+
+  const doFetch = deps.fetchImpl ?? fetch;
   try {
     const res = await doFetch(`${base}/chat/completions`, {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: modelName,
-        max_completion_tokens: MAX_OUTPUT_TOKENS,
+        max_completion_tokens: outputBudget,
         // Gemini 3 "thinks" by default and thinking tokens would eat the small output budget.
         ...(isGemini ? { reasoning_effort: "low" } : {}),
         response_format: { type: "json_schema", json_schema: INTAKE_JSON_SCHEMA },
@@ -106,7 +118,7 @@ export async function runIntake(description: string, deps: IntakeDeps): Promise<
       return fail("upstream");
     }
     const body = (await res.json()) as {
-      choices?: Array<{ message?: { content?: string | null } }>;
+      choices?: Array<{ message?: { content?: string | null }; finish_reason?: string | null }>;
       usage?: { prompt_tokens?: number; completion_tokens?: number };
     };
 
@@ -124,9 +136,16 @@ export async function runIntake(description: string, deps: IntakeDeps): Promise<
     }
     let json: unknown;
     try {
-      json = JSON.parse(content);
+      json = JSON.parse(extractJson(content));
     } catch {
-      console.error("[intake] provider returned non-JSON, length", content.length);
+      console.error(
+        "[intake] provider returned non-JSON, length",
+        content.length,
+        "finish_reason",
+        body.choices?.[0]?.finish_reason,
+        "start:",
+        content.slice(0, 60).replace(/\s+/g, " "),
+      );
       return fail("invalid");
     }
     const parsed = parseIntake(json);

@@ -33,6 +33,12 @@ describe("intake fallback", () => {
     expect(r.ok).toBe(true);
   });
 
+  it("accepts JSON wrapped in a markdown fence", async () => {
+    const fenced = "```json\n" + JSON.stringify(goodBody) + "\n```";
+    const r = await runIntake("40k chats a month", { ...base(), fetchImpl: reply(fenced) });
+    expect(r.ok).toBe(true);
+  });
+
   it("falls back when the model returns text that is not JSON", async () => {
     const r = await runIntake("40k chats", { ...base(), fetchImpl: reply("Sure! Here you go") });
     expect(r).toMatchObject({ ok: false, reason: "invalid" });
