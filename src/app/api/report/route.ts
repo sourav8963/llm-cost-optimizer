@@ -22,7 +22,9 @@ export async function POST(req: Request) {
   try {
     const id = await saveReport(parsed.data, result);
     return json({ id });
-  } catch {
+  } catch (err) {
+    // Server log only: the cause (missing env, missing table, bad key) must not reach the client.
+    console.error("[api/report] storage failure:", err instanceof Error ? err.message : err);
     return json({ error: "storage", message: "Could not save the report. Try again." }, 500);
   }
 }

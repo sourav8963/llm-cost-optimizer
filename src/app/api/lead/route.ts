@@ -23,7 +23,8 @@ export async function POST(req: Request) {
 
   try {
     await saveLead(lead);
-  } catch {
+  } catch (err) {
+    console.error("[api/lead] storage failure:", err instanceof Error ? err.message : err);
     return json({ error: "storage", message: "Could not save your details. Try again." }, 500);
   }
 

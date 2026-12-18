@@ -150,13 +150,13 @@ export const MODELS: readonly ModelPricing[] = [
     id: "gpt-oss-120b-groq", provider: "groq", name: "gpt-oss-120b (Groq)", class: "mid",
     inputPerM: 0.15, outputPerM: 0.6, cachedInputPerM: 0.075, batchDiscount: 0.5,
     cacheStacksWithBatch: false, minCacheTokens: 1024, sourceUrl: GROQ_URL, checkedOn: CHECKED,
-    note: "Open-weight. Price taken from a third-party summary of the Groq console. Re-verify.",
+    note: "Open-weight. UNCONFIRMED: several third-party pages list these prices, but pricingsaas.com reports Groq raised gpt-oss prices on 2026-12-01 (120B to $0.33/$0.71, 20B to $0.17/$0.36). No official Groq page was readable from our tooling. Check console.groq.com/docs/models and update before submitting.",
   },
   {
     id: "gpt-oss-20b-groq", provider: "groq", name: "gpt-oss-20b (Groq)", class: "small",
     inputPerM: 0.075, outputPerM: 0.3, cachedInputPerM: 0.0375, batchDiscount: 0.5,
     cacheStacksWithBatch: false, minCacheTokens: 1024, sourceUrl: GROQ_URL, checkedOn: CHECKED,
-    note: "Open-weight. Price taken from a third-party summary of the Groq console. Re-verify.",
+    note: "Open-weight. UNCONFIRMED: several third-party pages list these prices, but pricingsaas.com reports Groq raised gpt-oss prices on 2026-12-01 (120B to $0.33/$0.71, 20B to $0.17/$0.36). No official Groq page was readable from our tooling. Check console.groq.com/docs/models and update before submitting.",
   },
 ];
 

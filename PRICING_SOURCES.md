@@ -79,11 +79,11 @@ All prices are USD per 1M tokens, standard processing, text only. "Checked" is t
 - gpt-oss-120b (Groq) (`gpt-oss-120b-groq`): input $0.15 / output $0.6 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
   - Prompt caching: read $0.075 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
   - Batch: 50% off input and output (we assume it does not stack with the cache discount) — https://console.groq.com/docs/models — checked 2026-12-17
-  - Note: Open-weight. Price taken from a third-party summary of the Groq console. Re-verify.
+  - Note: Open-weight. UNCONFIRMED: several third-party pages list these prices, but pricingsaas.com reports Groq raised gpt-oss prices on 2026-12-01 (120B to $0.33/$0.71, 20B to $0.17/$0.36). No official Groq page was readable from our tooling. Check console.groq.com/docs/models and update before submitting.
 - gpt-oss-20b (Groq) (`gpt-oss-20b-groq`): input $0.075 / output $0.3 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
   - Prompt caching: read $0.0375 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
   - Batch: 50% off input and output (we assume it does not stack with the cache discount) — https://console.groq.com/docs/models — checked 2026-12-17
-  - Note: Open-weight. Price taken from a third-party summary of the Groq console. Re-verify.
+  - Note: Open-weight. UNCONFIRMED: several third-party pages list these prices, but pricingsaas.com reports Groq raised gpt-oss prices on 2026-12-01 (120B to $0.33/$0.71, 20B to $0.17/$0.36). No official Groq page was readable from our tooling. Check console.groq.com/docs/models and update before submitting.
 
 ## Not a provider price
 - Meterline committed capacity: flat 20% off list price. This is the assignment's stated assumption, not a published rate.
