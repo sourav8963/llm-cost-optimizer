@@ -8,12 +8,7 @@ export function SiteHeader() {
         <Link href="/" className="font-display text-3xl leading-none tracking-tight">
           Burnrate
         </Link>
-        <div className="flex items-center gap-4">
-          <span className="hidden text-sm text-muted-foreground sm:inline">
-            A free tool by <span className="text-foreground">Meterline</span>
-          </span>
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
       </div>
     </header>
   );
