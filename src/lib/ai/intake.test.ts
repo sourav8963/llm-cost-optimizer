@@ -61,6 +61,21 @@ describe("intake fallback", () => {
     expect(f).not.toHaveBeenCalled();
   });
 
+  it("uses Google's endpoint and a Gemini model when only GEMINI_API_KEY is set", async () => {
+    vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("GEMINI_API_KEY", "gem-test");
+    try {
+      const f = reply(goodBody);
+      const r = await runIntake("40k chats", { ledger: new MemoryLedger(), fetchImpl: f });
+      expect(r.ok).toBe(true);
+      const [url, init] = (f as unknown as ReturnType<typeof vi.fn>).mock.calls[0] as [string, RequestInit];
+      expect(url).toBe("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions");
+      expect(JSON.parse(init.body as string)).toMatchObject({ model: "gemini-3.6-flash", reasoning_effort: "low" });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("refuses over-long input before spending anything", async () => {
     const f = reply(goodBody);
     const r = await runIntake("x".repeat(5000), { ...base(), fetchImpl: f });

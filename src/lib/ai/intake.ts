@@ -47,6 +47,8 @@ export interface IntakeDeps {
   dailyCapUsd?: number;
 }
 
+const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
+
 function fail(reason: IntakeFailure): IntakeOutcome {
   return { ok: false, reason, message: MESSAGES[reason] };
 }
@@ -56,10 +58,14 @@ export async function runIntake(description: string, deps: IntakeDeps): Promise<
   if (!text) return fail("empty");
   if (text.length > MAX_DESCRIPTION_CHARS) return fail("too_long");
 
-  const apiKey = deps.apiKey ?? process.env.OPENAI_API_KEY;
+  // Any OpenAI-compatible provider works. A bare GEMINI_API_KEY selects Google's compatible
+  // endpoint and a Gemini model, so one variable is enough to turn intake on.
+  const geminiOnly = !deps.apiKey && !process.env.OPENAI_API_KEY && Boolean(process.env.GEMINI_API_KEY);
+  const apiKey = deps.apiKey || process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY;
   if (!apiKey) return fail("not_configured");
 
-  const modelName = deps.model ?? process.env.INTAKE_MODEL ?? "gpt-6-luna";
+  const modelName =
+    deps.model ?? process.env.INTAKE_MODEL ?? (geminiOnly ? "gemini-3.6-flash" : "gpt-6-luna");
   const priced = getModel(modelName);
   // Unknown model: assume expensive so the cap still protects us.
   const inPrice = priced?.inputPerM ?? 5;
@@ -71,7 +77,12 @@ export async function runIntake(description: string, deps: IntakeDeps): Promise<
   if (!reservation.ok) return fail("daily_cap");
 
   const doFetch = deps.fetchImpl ?? fetch;
-  const base = (deps.baseUrl ?? process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1").replace(/\/$/, "");
+  const base = (
+    deps.baseUrl ??
+    process.env.OPENAI_BASE_URL ??
+    (geminiOnly ? GEMINI_BASE_URL : "https://api.openai.com/v1")
+  ).replace(/\/$/, "");
+  const isGemini = base.includes("generativelanguage.googleapis.com");
   try {
     const res = await doFetch(`${base}/chat/completions`, {
       method: "POST",
@@ -79,6 +90,8 @@ export async function runIntake(description: string, deps: IntakeDeps): Promise<
       body: JSON.stringify({
         model: modelName,
         max_completion_tokens: MAX_OUTPUT_TOKENS,
+        // Gemini 3 "thinks" by default and thinking tokens would eat the small output budget.
+        ...(isGemini ? { reasoning_effort: "low" } : {}),
         response_format: { type: "json_schema", json_schema: INTAKE_JSON_SCHEMA },
         messages: [
           { role: "system", content: INTAKE_SYSTEM_PROMPT },

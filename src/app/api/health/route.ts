@@ -9,6 +9,7 @@ export async function GET() {
     NEXT_PUBLIC_SUPABASE_URL: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL),
     SUPABASE_SERVICE_ROLE_KEY: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
     OPENAI_API_KEY: Boolean(process.env.OPENAI_API_KEY),
+    GEMINI_API_KEY: Boolean(process.env.GEMINI_API_KEY),
     RESEND_API_KEY: Boolean(process.env.RESEND_API_KEY),
   };
   if (!hasDatabase()) {

@@ -1,6 +1,6 @@
 # Tests
 
-47 automated tests: 45 run by Vitest (and by CI), plus 2 browser tests run by Playwright.
+48 automated tests: 46 run by Vitest (and by CI), plus 2 browser tests run by Playwright.
 
 Run them:
 
@@ -44,6 +44,7 @@ CI (`.github/workflows/ci.yml`) runs lint, type-check, `npm test` and a producti
 | intake: JSON that fails the schema falls back | made-up model |
 | intake: upstream error and timeout fall back | fail paths |
 | intake: no API key means a clear message and no network call | tool works with AI off |
+| intake: a Gemini key alone selects the Gemini endpoint and model | env stub |
 | intake: over-long input refused before spending anything | input cap |
 
 ## Form validation: `src/lib/validation/validation.test.ts`

@@ -49,7 +49,8 @@ npm run docs:generate  # rebuild PRICING_SOURCES.md and MODEL_TIERS.md from the 
 | Variable | Required | Purpose |
 |---|---|---|
 | `OPENAI_API_KEY` | no | Plain-English intake. Without it the form still works |
-| `INTAKE_MODEL` | no | Intake model, default `gpt-6-luna` |
+| `GEMINI_API_KEY` | no | Alternative to `OPENAI_API_KEY`: uses Google's OpenAI-compatible endpoint and `gemini-3.6-flash` |
+| `INTAKE_MODEL` | no | Intake model, default `gpt-6-luna` (`gemini-3.6-flash` with a Gemini key) |
 | `LLM_DAILY_CAP_USD` | no | Hard daily spend cap, default 2, never above 5 |
 | `NEXT_PUBLIC_SUPABASE_URL` | production | Postgres project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | production | Server-only key; never exposed to the browser |
