@@ -26,26 +26,26 @@ export function renderOg(result: ReportResult | null) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f7f4ee",
-          color: "#1c1917",
+          background: "#ffffff",
+          color: "#0a0a0a",
           padding: 72,
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", fontSize: 34, fontWeight: 700 }}>
-          <div style={{ width: 28, height: 28, borderRadius: 14, background: "#d9480f", marginRight: 16 }} />
+          <div style={{ width: 28, height: 28, borderRadius: 14, background: "#e0773f", marginRight: 16 }} />
           Burnrate
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 40, color: "#57534e", marginBottom: 12 }}>
+          <div style={{ fontSize: 40, color: "#404040", marginBottom: 12 }}>
             {efficient ? "LLM cost report" : "I could be saving"}
           </div>
-          <div style={{ fontSize: efficient ? 110 : 150, fontWeight: 800, letterSpacing: -4, color: efficient ? "#1c1917" : "#0f7b4f", lineHeight: 1 }}>
+          <div style={{ fontSize: efficient ? 110 : 150, fontWeight: 800, letterSpacing: -4, color: efficient ? "#1c1917" : "#b34a1a", lineHeight: 1 }}>
             {headline}
           </div>
-          <div style={{ fontSize: 38, color: "#57534e", marginTop: 20 }}>{sub}</div>
+          <div style={{ fontSize: 38, color: "#404040", marginTop: 20 }}>{sub}</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#57534e" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#404040" }}>
           <span>Check yours: free, no login</span>
           <span>by Meterline</span>
         </div>

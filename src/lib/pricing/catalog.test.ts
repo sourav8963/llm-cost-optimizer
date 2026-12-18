@@ -9,13 +9,13 @@ const pricingDoc = readFileSync(path.join(root, "PRICING_SOURCES.md"), "utf8");
 const tiersDoc = readFileSync(path.join(root, "MODEL_TIERS.md"), "utf8");
 
 describe("price catalog", () => {
-  it("covers six providers with a flagship, mid and small model each (DeepSeek has no mid model)", () => {
+  it("covers six providers with a flagship, mid and small model each (DeepSeek and Groq have no mid model)", () => {
     expect(PROVIDERS).toHaveLength(6);
     for (const p of PROVIDERS) {
       const classes = new Set(modelsForProvider(p).map((m) => m.class));
       expect(classes.has("flagship")).toBe(true);
       expect(classes.has("small")).toBe(true);
-      if (p !== "deepseek" && p !== "anthropic") expect(classes.has("mid")).toBe(true);
+      if (p !== "deepseek" && p !== "anthropic" && p !== "groq") expect(classes.has("mid")).toBe(true);
     }
   });
 

@@ -30,7 +30,6 @@ How the engine uses them: a model may be recommended only if its tier for the ta
 | 2 Strong | DeepSeek V4 Pro | DeepSeek | [DeepSeek API docs](https://api-docs.deepseek.com) | |
 | 2 Strong | Gemini 3.5 Flash | Google (Gemini) | [Gemini model docs](https://ai.google.dev/gemini-api/docs/models) | |
 | 2 Strong | GPT-6.2 Sol | OpenAI | [OpenAI model docs](https://developers.openai.com/api/docs/models) | |
-| 2 Strong | Kimi K2 (Groq) | Groq (open-weight) | [Groq supported models](https://console.groq.com/docs/models) | |
 | 2 Strong | Mistral Large 3 | Mistral | [Mistral model docs](https://docs.mistral.ai/getting-started/models/models_overview/) | |
 | 2 Strong | Mistral Medium 3.5 | Mistral | [Mistral model docs](https://docs.mistral.ai/getting-started/models/models_overview/) | |
 | 3 Capable | Claude Haiku 5.5 | Anthropic | [Anthropic model overview](https://platform.claude.com/docs/en/about-claude/models/overview) | |
@@ -53,7 +52,6 @@ How the engine uses them: a model may be recommended only if its tier for the ta
 | 2 Strong | Gemini 3.5 Flash | Google (Gemini) | [Gemini model docs](https://ai.google.dev/gemini-api/docs/models) | |
 | 2 Strong | GPT-6.2 Sol | OpenAI | [OpenAI model docs](https://developers.openai.com/api/docs/models) | |
 | 2 Strong | gpt-oss-120b (Groq) | Groq (open-weight) | [Groq supported models](https://console.groq.com/docs/models) **judgment** (per-task override) | |
-| 2 Strong | Kimi K2 (Groq) | Groq (open-weight) | [Groq supported models](https://console.groq.com/docs/models) | |
 | 2 Strong | Mistral Large 3 | Mistral | [Mistral model docs](https://docs.mistral.ai/getting-started/models/models_overview/) | |
 | 2 Strong | Mistral Medium 3.5 | Mistral | [Mistral model docs](https://docs.mistral.ai/getting-started/models/models_overview/) | |
 | 3 Capable | Claude Haiku 5.5 | Anthropic | [Anthropic model overview](https://platform.claude.com/docs/en/about-claude/models/overview) | |
@@ -74,7 +72,6 @@ How the engine uses them: a model may be recommended only if its tier for the ta
 | 2 Strong | DeepSeek V4 Pro | DeepSeek | [DeepSeek API docs](https://api-docs.deepseek.com) | |
 | 2 Strong | Gemini 3.5 Flash | Google (Gemini) | [Gemini model docs](https://ai.google.dev/gemini-api/docs/models) | |
 | 2 Strong | GPT-6.2 Sol | OpenAI | [OpenAI model docs](https://developers.openai.com/api/docs/models) | |
-| 2 Strong | Kimi K2 (Groq) | Groq (open-weight) | [Groq supported models](https://console.groq.com/docs/models) | |
 | 2 Strong | Mistral Large 3 | Mistral | [Mistral model docs](https://docs.mistral.ai/getting-started/models/models_overview/) | |
 | 2 Strong | Mistral Medium 3.5 | Mistral | [Mistral model docs](https://docs.mistral.ai/getting-started/models/models_overview/) | |
 | 3 Capable | Claude Haiku 5.5 | Anthropic | [Anthropic model overview](https://platform.claude.com/docs/en/about-claude/models/overview) | |
@@ -96,7 +93,6 @@ How the engine uses them: a model may be recommended only if its tier for the ta
 | 2 Strong | Gemini 3.1 Pro (preview) | Google (Gemini) | [Gemini model docs](https://ai.google.dev/gemini-api/docs/models) **judgment** (per-task override) | |
 | 2 Strong | Gemini 3.5 Flash | Google (Gemini) | [Gemini model docs](https://ai.google.dev/gemini-api/docs/models) | |
 | 2 Strong | GPT-6.2 Sol | OpenAI | [OpenAI model docs](https://developers.openai.com/api/docs/models) | |
-| 2 Strong | Kimi K2 (Groq) | Groq (open-weight) | [Groq supported models](https://console.groq.com/docs/models) | |
 | 3 Capable | Claude Haiku 5.5 | Anthropic | [Anthropic model overview](https://platform.claude.com/docs/en/about-claude/models/overview) | |
 | 3 Capable | DeepSeek V4.1 Flash | DeepSeek | [DeepSeek API docs](https://api-docs.deepseek.com) | |
 | 3 Capable | gpt-oss-120b (Groq) | Groq (open-weight) | [Groq supported models](https://console.groq.com/docs/models) | |
@@ -118,7 +114,6 @@ How the engine uses them: a model may be recommended only if its tier for the ta
 | 2 Strong | DeepSeek V4 Pro | DeepSeek | [DeepSeek API docs](https://api-docs.deepseek.com) | |
 | 2 Strong | Gemini 3.5 Flash | Google (Gemini) | [Gemini model docs](https://ai.google.dev/gemini-api/docs/models) | |
 | 2 Strong | GPT-6.2 Sol | OpenAI | [OpenAI model docs](https://developers.openai.com/api/docs/models) | |
-| 2 Strong | Kimi K2 (Groq) | Groq (open-weight) | [Groq supported models](https://console.groq.com/docs/models) | |
 | 2 Strong | Mistral Large 3 | Mistral | [Mistral model docs](https://docs.mistral.ai/getting-started/models/models_overview/) | |
 | 2 Strong | Mistral Medium 3.5 | Mistral | [Mistral model docs](https://docs.mistral.ai/getting-started/models/models_overview/) | |
 | 3 Capable | Claude Haiku 5.5 | Anthropic | [Anthropic model overview](https://platform.claude.com/docs/en/about-claude/models/overview) | |
@@ -138,7 +133,6 @@ How the engine uses them: a model may be recommended only if its tier for the ta
 | 2 Strong | Claude Sonnet 5.5 | Anthropic | [Anthropic model overview](https://platform.claude.com/docs/en/about-claude/models/overview) | |
 | 2 Strong | Gemini 3.1 Pro (preview) | Google (Gemini) | [Gemini model docs](https://ai.google.dev/gemini-api/docs/models) **judgment** (per-task override) | |
 | 2 Strong | GPT-6.2 Sol | OpenAI | [OpenAI model docs](https://developers.openai.com/api/docs/models) | |
-| 2 Strong | Kimi K2 (Groq) | Groq (open-weight) | [Groq supported models](https://console.groq.com/docs/models) | |
 | 3 Capable | DeepSeek V4 Pro | DeepSeek | [DeepSeek API docs](https://api-docs.deepseek.com) **judgment** (per-task override) | |
 | 3 Capable | Gemini 3.5 Flash | Google (Gemini) | [Gemini model docs](https://ai.google.dev/gemini-api/docs/models) **judgment** (per-task override) | |
 | 3 Capable | Mistral Large 3 | Mistral | [Mistral model docs](https://docs.mistral.ai/getting-started/models/models_overview/) **judgment** (per-task override) | |
@@ -155,4 +149,4 @@ How the engine uses them: a model may be recommended only if its tier for the ta
 - Small models (Haiku, Luna, Flash-Lite, Small, DeepSeek Flash) are tier 3 for chat, extraction, summarisation and RAG but tier 4 for code generation and agentic work, because multi-step tool use and long code edits are where small models fall off first on public agentic and coding evals.
 - DeepSeek lists no mid-tier model, so V4 Pro is the flagship and V4.1 Flash the small one.
 - Mistral Medium 3.5 is priced above Mistral Large 3, so it is labelled "flagship" by price and placed at tier 2 on quality.
-- Open-weight models on Groq (Kimi K2, gpt-oss) are placed from their public model cards and the Berkeley function-calling leaderboard for agentic work.
+- Open-weight models on Groq (gpt-oss) are placed from their public model cards and the Berkeley function-calling leaderboard for agentic work.

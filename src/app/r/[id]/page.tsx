@@ -47,7 +47,7 @@ export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-5">
+      <main id="main" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-5 pt-8">
         <section>
           <p className="text-sm text-muted-foreground">
             Prices checked {result.pricingCheckedOn} · {result.lines.length} workload{result.lines.length > 1 ? "s" : ""}

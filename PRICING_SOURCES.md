@@ -5,10 +5,11 @@ A test (`src/lib/pricing/catalog.test.ts`) fails if a model in the catalog is mi
 
 All prices are USD per 1M tokens, standard processing, text only. "Checked" is the date the figure was read.
 
-> **Verification status (owner: re-check before you submit).** These figures were collected on the checked date
-> by fetching the official pages named below. Two caveats are called out per line: the Groq open-weight prices came
-> from a third-party summary of the Groq console because groq.com/pricing now redirects, and the Gemini page was
-> read through a truncated fetch. Open each URL once and confirm before launch. The brief says reviewers spot-check.
+> **Verification status (owner: re-check before you submit).** These figures were collected from the official
+> pages named below. Groq was re-read from its per-model docs pages on 2026-12-18 (prices rose on 2026-12-01, and
+> Kimi K2 was deprecated, so it is not in the catalog). The Gemini figures match ai.google.dev/gemini-api/docs/pricing
+> as read on 2026-12-18 through a cached copy; Google also lists newer Flash models (3.7 and 3.8 on some pages) that
+> are not in the catalog. Open each URL once and confirm before launch. The brief says reviewers spot-check.
 
 ## OpenAI
 - GPT-6.3 Astra (`gpt-6.3-astra`): input $8 / output $40 per 1M tokens — https://developers.openai.com/api/docs/pricing — checked 2026-12-17
@@ -72,18 +73,14 @@ All prices are USD per 1M tokens, standard processing, text only. "Checked" is t
   - Note: Peak-hour rate. Off-peak is half. DeepSeek lists no mid-tier model.
 
 ## Groq (open-weight)
-- Kimi K2 (Groq) (`kimi-k2-groq`): input $1 / output $3 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
-  - Prompt caching: read $0.5 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
-  - Batch: 50% off input and output (we assume it does not stack with the cache discount) — https://console.groq.com/docs/models — checked 2026-12-17
-  - Note: Open-weight. Verify against console.groq.com before launch: current page was not directly fetchable.
-- gpt-oss-120b (Groq) (`gpt-oss-120b-groq`): input $0.15 / output $0.6 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
-  - Prompt caching: read $0.075 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
-  - Batch: 50% off input and output (we assume it does not stack with the cache discount) — https://console.groq.com/docs/models — checked 2026-12-17
-  - Note: Open-weight. UNCONFIRMED: several third-party pages list these prices, but pricingsaas.com reports Groq raised gpt-oss prices on 2026-12-01 (120B to $0.33/$0.71, 20B to $0.17/$0.36). No official Groq page was readable from our tooling. Check console.groq.com/docs/models and update before submitting.
-- gpt-oss-20b (Groq) (`gpt-oss-20b-groq`): input $0.075 / output $0.3 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
-  - Prompt caching: read $0.0375 per 1M tokens — https://console.groq.com/docs/models — checked 2026-12-17
-  - Batch: 50% off input and output (we assume it does not stack with the cache discount) — https://console.groq.com/docs/models — checked 2026-12-17
-  - Note: Open-weight. UNCONFIRMED: several third-party pages list these prices, but pricingsaas.com reports Groq raised gpt-oss prices on 2026-12-01 (120B to $0.33/$0.71, 20B to $0.17/$0.36). No official Groq page was readable from our tooling. Check console.groq.com/docs/models and update before submitting.
+- gpt-oss-120b (Groq) (`gpt-oss-120b-groq`): input $0.33 / output $0.71 per 1M tokens — https://console.groq.com/docs/model/openai/gpt-oss-120b — checked 2026-12-18
+  - Prompt caching: read $0.17 per 1M tokens — https://console.groq.com/docs/model/openai/gpt-oss-120b — checked 2026-12-18
+  - Batch: 50% off input and output (we assume it does not stack with the cache discount) — https://console.groq.com/docs/model/openai/gpt-oss-120b — checked 2026-12-18
+  - Note: Open-weight. Groq lists only two public production chat models, so it has no mid tier. Kimi K2 was deprecated on 2026-04-15 (console.groq.com/docs/deprecations) and is no longer offered. Batch is 50% and does not stack with caching (console.groq.com/docs/batch).
+- gpt-oss-20b (Groq) (`gpt-oss-20b-groq`): input $0.17 / output $0.36 per 1M tokens — https://console.groq.com/docs/model/openai/gpt-oss-20b — checked 2026-12-18
+  - Prompt caching: read $0.09 per 1M tokens — https://console.groq.com/docs/model/openai/gpt-oss-20b — checked 2026-12-18
+  - Batch: 50% off input and output (we assume it does not stack with the cache discount) — https://console.groq.com/docs/model/openai/gpt-oss-20b — checked 2026-12-18
+  - Note: Open-weight. Prices raised on 2026-12-01 per the current model page. Batch is 50% and does not stack with caching (console.groq.com/docs/batch).
 
 ## Not a provider price
 - Meterline committed capacity: flat 20% off list price. This is the assignment's stated assumption, not a published rate.

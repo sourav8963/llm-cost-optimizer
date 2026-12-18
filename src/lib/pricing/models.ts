@@ -50,7 +50,8 @@ const ANTHROPIC_URL = "https://platform.claude.com/docs/en/about-claude/pricing"
 const GOOGLE_URL = "https://ai.google.dev/gemini-api/docs/pricing";
 const MISTRAL_URL = "https://docs.mistral.ai/models/pricing";
 const DEEPSEEK_URL = "https://api-docs.deepseek.com/quick_start/pricing";
-const GROQ_URL = "https://console.groq.com/docs/models";
+const GROQ_120B_URL = "https://console.groq.com/docs/model/openai/gpt-oss-120b";
+const GROQ_20B_URL = "https://console.groq.com/docs/model/openai/gpt-oss-20b";
 
 export const MODELS: readonly ModelPricing[] = [
   // OpenAI
@@ -141,22 +142,16 @@ export const MODELS: readonly ModelPricing[] = [
   },
   // Open-weight models hosted on Groq
   {
-    id: "kimi-k2-groq", provider: "groq", name: "Kimi K2 (Groq)", class: "flagship",
-    inputPerM: 1, outputPerM: 3, cachedInputPerM: 0.5, batchDiscount: 0.5,
-    cacheStacksWithBatch: false, minCacheTokens: 1024, sourceUrl: GROQ_URL, checkedOn: CHECKED,
-    note: "Open-weight. Verify against console.groq.com before launch: current page was not directly fetchable.",
-  },
-  {
-    id: "gpt-oss-120b-groq", provider: "groq", name: "gpt-oss-120b (Groq)", class: "mid",
-    inputPerM: 0.15, outputPerM: 0.6, cachedInputPerM: 0.075, batchDiscount: 0.5,
-    cacheStacksWithBatch: false, minCacheTokens: 1024, sourceUrl: GROQ_URL, checkedOn: CHECKED,
-    note: "Open-weight. UNCONFIRMED: several third-party pages list these prices, but pricingsaas.com reports Groq raised gpt-oss prices on 2026-12-01 (120B to $0.33/$0.71, 20B to $0.17/$0.36). No official Groq page was readable from our tooling. Check console.groq.com/docs/models and update before submitting.",
+    id: "gpt-oss-120b-groq", provider: "groq", name: "gpt-oss-120b (Groq)", class: "flagship",
+    inputPerM: 0.33, outputPerM: 0.71, cachedInputPerM: 0.17, batchDiscount: 0.5,
+    cacheStacksWithBatch: false, minCacheTokens: 1024, sourceUrl: GROQ_120B_URL, checkedOn: "2026-12-18",
+    note: "Open-weight. Groq lists only two public production chat models, so it has no mid tier. Kimi K2 was deprecated on 2026-04-15 (console.groq.com/docs/deprecations) and is no longer offered. Batch is 50% and does not stack with caching (console.groq.com/docs/batch).",
   },
   {
     id: "gpt-oss-20b-groq", provider: "groq", name: "gpt-oss-20b (Groq)", class: "small",
-    inputPerM: 0.075, outputPerM: 0.3, cachedInputPerM: 0.0375, batchDiscount: 0.5,
-    cacheStacksWithBatch: false, minCacheTokens: 1024, sourceUrl: GROQ_URL, checkedOn: CHECKED,
-    note: "Open-weight. UNCONFIRMED: several third-party pages list these prices, but pricingsaas.com reports Groq raised gpt-oss prices on 2026-12-01 (120B to $0.33/$0.71, 20B to $0.17/$0.36). No official Groq page was readable from our tooling. Check console.groq.com/docs/models and update before submitting.",
+    inputPerM: 0.17, outputPerM: 0.36, cachedInputPerM: 0.09, batchDiscount: 0.5,
+    cacheStacksWithBatch: false, minCacheTokens: 1024, sourceUrl: GROQ_20B_URL, checkedOn: "2026-12-18",
+    note: "Open-weight. Prices raised on 2026-12-01 per the current model page. Batch is 50% and does not stack with caching (console.groq.com/docs/batch).",
   },
 ];
 

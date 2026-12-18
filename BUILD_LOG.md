@@ -56,7 +56,7 @@ The brief says not to ask questions and to record assumptions here. These are th
 4. **Routing split.** Share of easy requests by task: chat 40%, summarisation and RAG 30%, code 15%, agentic 10%, extraction 0% (the downgrade already covers it). Multiplied by 1.25 for "cheapest", 0 for "frontier", capped at 60%. Reason: extraction is already uniform, agentic and code have long tail difficulty, chat has the widest spread of easy and hard.
 5. **Batch.** Applies only to the share the user says can wait, only on models with a published batch discount. Mistral and DeepSeek publish none, so none is assumed. Batch is assumed not to stack with cache discount on Google and Groq (conservative).
 6. **DeepSeek.** Peak-hour prices are used (off-peak is half). It lists no mid-tier model, so it has a flagship and a small one.
-7. **Open-weight provider.** Groq, with Kimi K2, gpt-oss-120b and gpt-oss-20b. The Groq prices came from a third-party summary and need re-checking against the console.
+7. **Open-weight provider.** Groq, with gpt-oss-120b (flagship) and gpt-oss-20b (small). Kimi K2 was in the first version but Groq deprecated it on 2026-04-15, so it was removed. Groq has no public mid-tier model. Prices come from the Groq model pages as of 2026-12-18.
 8. **Meterline commit.** Flat 20% off list, applied last to the cost left after the other levers.
 9. **"Already efficient".** Under $50 a month or under 5% of spend in savings you could get without Meterline.
 10. **Intake model.** A cheap model with strict JSON schema output, default `gpt-6-luna`, configurable. Daily cap defaults to $2, clamped to $5.

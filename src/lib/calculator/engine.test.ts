@@ -126,8 +126,13 @@ describe("honesty gates", () => {
   });
 
   it("never recommends a model more expensive than the current one", () => {
-    const r = analyseLine(line({ modelId: "gpt-oss-20b-groq", provider: "groq", quality: "cheapest", taskType: "classification_extraction" }), 0);
-    expect(r.optimisedMonthly).toBeLessThanOrEqual(r.currentMonthly + 1e-9);
-    expect(r.recommendedModelId).toBe("gpt-oss-20b-groq");
+    // Start from whatever the engine says is the best home for this job, then ask again
+    // from there: with nowhere cheaper to go it must keep that model, never trade up.
+    const first = analyseLine(line({ modelId: "gpt-oss-20b-groq", provider: "groq", quality: "cheapest", taskType: "classification_extraction" }), 0);
+    expect(first.optimisedMonthly).toBeLessThanOrEqual(first.currentMonthly + 1e-9);
+    const best = requireModel(first.recommendedModelId);
+    const again = analyseLine(line({ modelId: best.id, provider: best.provider, quality: "cheapest", taskType: "classification_extraction" }), 0);
+    expect(again.recommendedModelId).toBe(best.id);
+    expect(again.optimisedMonthly).toBeLessThanOrEqual(again.currentMonthly + 1e-9);
   });
 });

@@ -5,6 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -48,30 +50,34 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Theme: orange, white, black. --brand is for fills (black text sits on it at ~8:1);
+   --brand-ink is the darker orange used for orange text on white (~5.5:1). */
 :root {
-  --background: oklch(0.975 0.008 85);
-  --foreground: oklch(0.2 0.01 60);
-  --card: oklch(0.995 0.004 85);
-  --card-foreground: oklch(0.2 0.01 60);
-  --popover: oklch(0.995 0.004 85);
-  --popover-foreground: oklch(0.2 0.01 60);
-  --primary: oklch(0.22 0.012 60);
-  --primary-foreground: oklch(0.98 0.005 85);
-  --secondary: oklch(0.94 0.012 85);
-  --secondary-foreground: oklch(0.22 0.012 60);
-  --muted: oklch(0.95 0.01 85);
-  --muted-foreground: oklch(0.45 0.015 60);
-  --accent: oklch(0.94 0.012 85);
-  --accent-foreground: oklch(0.22 0.012 60);
+  --brand: oklch(0.7 0.145 43);
+  --brand-ink: oklch(0.5 0.14 40);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.15 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.965 0.012 60);
+  --secondary-foreground: oklch(0.15 0 0);
+  --muted: oklch(0.965 0.006 60);
+  --muted-foreground: oklch(0.42 0 0);
+  --accent: oklch(0.955 0.035 55);
+  --accent-foreground: oklch(0.15 0 0);
   --destructive: oklch(0.5 0.2 27);
-  --border: oklch(0.88 0.012 85);
-  --input: oklch(0.86 0.014 85);
-  --ring: oklch(0.62 0.17 45);
-  --chart-1: oklch(0.55 0.19 40);
-  --chart-2: oklch(0.52 0.12 160);
-  --chart-3: oklch(0.45 0.1 250);
-  --chart-4: oklch(0.6 0.13 85);
-  --chart-5: oklch(0.4 0.02 60);
+  --border: oklch(0.88 0.005 60);
+  --input: oklch(0.8 0.005 60);
+  --ring: oklch(0.7 0.145 43);
+  --chart-1: oklch(0.7 0.145 43);
+  --chart-2: oklch(0.5 0.14 40);
+  --chart-3: oklch(0.18 0 0);
+  --chart-4: oklch(0.85 0.085 58);
+  --chart-5: oklch(0.6 0 0);
   --radius: 0.75rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);

@@ -16,10 +16,11 @@ A test (\`src/lib/pricing/catalog.test.ts\`) fails if a model in the catalog is 
 
 All prices are USD per 1M tokens, standard processing, text only. "Checked" is the date the figure was read.
 
-> **Verification status (owner: re-check before you submit).** These figures were collected on the checked date
-> by fetching the official pages named below. Two caveats are called out per line: the Groq open-weight prices came
-> from a third-party summary of the Groq console because groq.com/pricing now redirects, and the Gemini page was
-> read through a truncated fetch. Open each URL once and confirm before launch. The brief says reviewers spot-check.
+> **Verification status (owner: re-check before you submit).** These figures were collected from the official
+> pages named below. Groq was re-read from its per-model docs pages on 2026-12-18 (prices rose on 2026-12-01, and
+> Kimi K2 was deprecated, so it is not in the catalog). The Gemini figures match ai.google.dev/gemini-api/docs/pricing
+> as read on 2026-12-18 through a cached copy; Google also lists newer Flash models (3.7 and 3.8 on some pages) that
+> are not in the catalog. Open each URL once and confirm before launch. The brief says reviewers spot-check.
 
 `;
 for (const p of PROVIDERS) {
@@ -78,7 +79,7 @@ tiers += `## Where judgment was needed
 - Small models (Haiku, Luna, Flash-Lite, Small, DeepSeek Flash) are tier 3 for chat, extraction, summarisation and RAG but tier 4 for code generation and agentic work, because multi-step tool use and long code edits are where small models fall off first on public agentic and coding evals.
 - DeepSeek lists no mid-tier model, so V4 Pro is the flagship and V4.1 Flash the small one.
 - Mistral Medium 3.5 is priced above Mistral Large 3, so it is labelled "flagship" by price and placed at tier 2 on quality.
-- Open-weight models on Groq (Kimi K2, gpt-oss) are placed from their public model cards and the Berkeley function-calling leaderboard for agentic work.
+- Open-weight models on Groq (gpt-oss) are placed from their public model cards and the Berkeley function-calling leaderboard for agentic work.
 `;
 writeFileSync("MODEL_TIERS.md", tiers);
 console.log("wrote PRICING_SOURCES.md and MODEL_TIERS.md");

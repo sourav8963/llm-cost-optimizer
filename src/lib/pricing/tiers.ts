@@ -54,7 +54,6 @@ export const TIERS: Record<string, TierRow> = {
   "claude-fable-5.2": all(1),
   "claude-opus-5.5": all(1),
   "gemini-3.1-pro": { ...all(1), code_generation: 2, agentic: 2 },
-  "kimi-k2-groq": { ...all(2), code_generation: 2, agentic: 2 },
   "deepseek-v4-pro": { ...all(2), agentic: 3 },
   "mistral-medium-3.5": { ...all(2), code_generation: 3, agentic: 3 },
   "gpt-6.2-sol": all(2),
