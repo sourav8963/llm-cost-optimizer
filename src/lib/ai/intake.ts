@@ -100,7 +100,11 @@ export async function runIntake(description: string, deps: IntakeDeps): Promise<
       }),
       signal: AbortSignal.timeout(deps.timeoutMs ?? 15_000),
     });
-    if (!res.ok) return fail("upstream");
+    if (!res.ok) {
+      // Provider error bodies describe the request (bad model, quota), never our key.
+      console.error("[intake] provider returned", res.status, (await res.text().catch(() => "")).slice(0, 300));
+      return fail("upstream");
+    }
     const body = (await res.json()) as {
       choices?: Array<{ message?: { content?: string | null } }>;
       usage?: { prompt_tokens?: number; completion_tokens?: number };
@@ -114,18 +118,26 @@ export async function runIntake(description: string, deps: IntakeDeps): Promise<
     }
 
     const content = body.choices?.[0]?.message?.content;
-    if (!content) return fail("invalid");
+    if (!content) {
+      console.error("[intake] empty content from provider");
+      return fail("invalid");
+    }
     let json: unknown;
     try {
       json = JSON.parse(content);
     } catch {
+      console.error("[intake] provider returned non-JSON, length", content.length);
       return fail("invalid");
     }
     const parsed = parseIntake(json);
-    if (!parsed.ok) return fail("invalid");
+    if (!parsed.ok) {
+      console.error("[intake] response failed validation");
+      return fail("invalid");
+    }
     return { ok: true, lines: parsed.lines, notes: parsed.notes };
   } catch (err) {
     const name = err instanceof Error ? err.name : "";
+    console.error("[intake] request failed:", name, err instanceof Error ? err.message : "");
     return fail(name === "TimeoutError" || name === "AbortError" ? "timeout" : "upstream");
   }
 }
