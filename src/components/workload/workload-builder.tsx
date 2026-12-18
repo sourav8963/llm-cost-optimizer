@@ -105,16 +105,20 @@ export function WorkloadBuilder() {
   const tooLong = state.description.length > MAX_DESCRIPTION_CHARS;
 
   return (
-    <div className="flex flex-col gap-8">
-      <section aria-labelledby="intake-h" className="surface rounded-2xl border bg-card p-5 shadow-xs">
-        <h2 id="intake-h" className="text-lg font-semibold tracking-tight">
-          Describe it in your own words
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
+    <div className="flex flex-col gap-12">
+      <section aria-labelledby="intake-h" className="grid gap-x-10 gap-y-4 lg:grid-cols-[14rem_1fr]">
+        <div>
+          <p className="text-xs uppercase tracking-widest text-muted-foreground">Step 1, optional</p>
+          <h2 id="intake-h" className="mt-1 font-display text-3xl leading-tight tracking-tight">
+            Describe it in your own words
+          </h2>
+        </div>
+        <div>
+        <p className="text-sm text-muted-foreground">
           We turn it into the numbers below. You review everything before any cost is calculated.
         </p>
         <Textarea
-          className="mt-3 min-h-28"
+          className="mt-3 min-h-28 bg-card"
           aria-label="Describe your LLM workload"
           placeholder={EXAMPLE}
           value={state.description}
@@ -149,13 +153,17 @@ export function WorkloadBuilder() {
             </p>
           )}
         </div>
+        </div>
       </section>
 
-      <section aria-labelledby="lines-h" className="flex flex-col gap-4">
-        <div className="flex items-center justify-between">
-          <h2 id="lines-h" className="text-lg font-semibold tracking-tight">
-            Your workload
-          </h2>
+      <section aria-labelledby="lines-h" className="flex flex-col gap-4 border-t pt-10">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-xs uppercase tracking-widest text-muted-foreground">Step 2</p>
+            <h2 id="lines-h" className="mt-1 font-display text-3xl leading-tight tracking-tight">
+              Your workload
+            </h2>
+          </div>
           {state.reviewing && <span className="text-sm text-muted-foreground">Review before calculating</span>}
         </div>
         {state.lines.map((line, i) => (
@@ -194,14 +202,14 @@ export function WorkloadBuilder() {
         </div>
       </section>
 
-      <div className="flex flex-col gap-3 border-t pt-6">
+      <div className="flex flex-col gap-3 border-t pt-10">
         <Button type="button" size="lg" className="h-12 w-full text-base sm:w-auto sm:self-start sm:px-8" onClick={calculate} disabled={calcBusy}>
           {calcBusy && <Loader2 className="animate-spin" />}
           Calculate my savings
         </Button>
         <div aria-live="polite">{calcError && <p className="text-sm text-destructive">{calcError}</p>}</div>
         <p className="text-xs text-muted-foreground">
-          No login. We only ask for your email after you have seen the results.
+          We only ask for your email after you have seen the results.
         </p>
       </div>
     </div>

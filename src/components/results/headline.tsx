@@ -1,45 +1,36 @@
 import type { ReportResult } from "@/lib/calculator/types";
 import { compactMoney, money, pct } from "@/lib/format";
 
-type Tone = "plain" | "dark" | "brand";
-
-const TONES: Record<Tone, { box: string; label: string; value: string; sub: string }> = {
-  plain: { box: "border bg-card", label: "text-muted-foreground", value: "", sub: "text-muted-foreground" },
-  dark: { box: "stat-dark bg-black text-white", label: "text-white/75", value: "text-white", sub: "text-white/75" },
-  brand: { box: "stat-brand bg-brand text-black", label: "text-black/80", value: "text-black", sub: "text-black/80" },
-};
-
-function Stat({ label, value, sub, tone = "plain" }: { label: string; value: string; sub?: string; tone?: Tone }) {
-  const t = TONES[tone];
+function Figure({ label, value, sub, accent = false }: { label: string; value: string; sub?: string; accent?: boolean }) {
   return (
-    <div className={`rounded-2xl p-5 shadow-xs ${t.box}`}>
-      <p className={`text-sm ${t.label}`}>{label}</p>
-      <p className={`mt-1 text-4xl font-semibold tracking-tight num sm:text-5xl ${t.value}`}>{value}</p>
-      {sub && <p className={`mt-1 text-sm ${t.sub}`}>{sub}</p>}
+    <div className="p-5 sm:p-6">
+      <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
+      <p className={`mt-2 font-display text-6xl leading-none num sm:text-7xl ${accent ? "text-brand-ink" : ""}`}>{value}</p>
+      {sub && <p className="mt-3 text-sm text-muted-foreground">{sub}</p>}
     </div>
   );
 }
+
 export function Headline({ result }: { result: ReportResult }) {
   const t = result.totals;
   const efficient = result.verdict === "efficient";
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      <Stat label="You spend today" value={money(t.currentMonthly)} sub="per month, at list price" />
-      <Stat
+    <div className="grid divide-y border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+      <Figure label="You spend today" value={money(t.currentMonthly)} sub="per month, at list price" />
+      <Figure
         label="Optimised on your own"
         value={money(t.optimisedMonthly)}
-        sub={`per month · saves ${money(t.diySavingsMonthly)}`}
-        tone="dark"
+        sub={`per month, saves ${money(t.diySavingsMonthly)}`}
       />
-      <Stat
+      <Figure
         label={efficient ? "Realistic annual savings" : "Potential savings per year"}
         value={compactMoney(efficient ? t.diySavingsMonthly * 12 : t.totalSavingsAnnual)}
         sub={
           efficient
             ? "You are already close to efficient"
-            : `${pct(t.savingsPct)} of spend, incl. a 20% committed-capacity discount`
+            : `${pct(t.savingsPct)} of spend, including a 20% committed-capacity discount`
         }
-        tone="brand"
+        accent
       />
     </div>
   );

@@ -23,13 +23,13 @@ const ITEMS: Array<{ q: string; a: string }> = [
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq-h" className="mt-20">
-      <h2 id="faq-h" className="text-2xl font-semibold tracking-tight">
+    <section aria-labelledby="faq-h" className="border-t pt-12">
+      <h2 id="faq-h" className="font-display text-4xl tracking-tight">
         Questions
       </h2>
-      <div className="mt-4 divide-y surface rounded-2xl border bg-card">
+      <div className="mt-6 divide-y border-y">
         {ITEMS.map((i) => (
-          <details key={i.q} className="group p-5">
+          <details key={i.q} className="group py-5">
             <summary className="cursor-pointer list-none font-medium marker:hidden">{i.q}</summary>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{i.a}</p>
           </details>

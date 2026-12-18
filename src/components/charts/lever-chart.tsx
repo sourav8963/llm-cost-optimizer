@@ -8,19 +8,19 @@ export function LeverChart({ totals }: { totals: Record<LeverKey, number> }) {
   return (
     <figure>
       <figcaption className="sr-only">Monthly savings by lever, in the order they are applied</figcaption>
-      <ol className="flex flex-col gap-3">
+      <ol className="divide-y border-y">
         {LEVER_ORDER.map((k, i) => {
           const v = Math.max(totals[k], 0);
           return (
-            <li key={k} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 sm:grid-cols-[11rem_1fr_6.5rem]">
+            <li key={k} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[12rem_1fr_6.5rem]">
               <span className="text-sm">
                 <span className="mr-1.5 text-muted-foreground num">{i + 1}.</span>
                 {LEVER_LABELS[k]}
               </span>
               <span className="order-3 col-span-2 sm:order-none sm:col-span-1" aria-hidden>
-                <span className="block h-3 rounded-full bg-secondary">
+                <span className="block h-1.5 bg-secondary">
                   <span
-                    className="lever-bar block h-3 rounded-full"
+                    className="block h-1.5"
                     style={{ width: `${Math.max((v / max) * 100, v > 0 ? 1.5 : 0)}%`, background: LEVER_COLORS[k] }}
                   />
                 </span>

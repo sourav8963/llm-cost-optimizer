@@ -65,7 +65,7 @@ export function LeadForm({ reportId, verdict }: { reportId: string; verdict: Ver
 
   if (done) {
     return (
-      <div role="status" className="flex items-start gap-3 surface rounded-2xl border bg-card p-5">
+      <div role="status" className="flex items-start gap-3 border bg-card p-5">
         <CheckCircle2 className="mt-0.5 size-5 text-chart-2" />
         <div>
           <p className="font-medium">
@@ -86,7 +86,7 @@ export function LeadForm({ reportId, verdict }: { reportId: string; verdict: Ver
   }
 
   return (
-    <form onSubmit={submit} className="relative surface rounded-2xl border bg-card p-5 shadow-xs">
+    <form onSubmit={submit} className="relative border bg-card p-5">
       <h2 className="text-lg font-semibold tracking-tight">
         {efficient ? "Tell me when prices drop for my stack" : "Save this report"}
       </h2>

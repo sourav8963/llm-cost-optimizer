@@ -26,7 +26,7 @@ export function renderOg(result: ReportResult | null) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#ffffff",
+          background: "#f8f5ef",
           color: "#0a0a0a",
           padding: 72,
           fontFamily: "sans-serif",

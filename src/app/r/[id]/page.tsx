@@ -47,12 +47,12 @@ export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-5 pt-8">
+      <main id="main" className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-14 px-5 pt-12">
         <section>
           <p className="text-sm text-muted-foreground">
             Prices checked {result.pricingCheckedOn} · {result.lines.length} workload{result.lines.length > 1 ? "s" : ""}
           </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="mt-3 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl">
             {result.verdict === "efficient" ? "You are already close to efficient." : "Here is where your LLM money goes."}
           </h1>
         </section>
@@ -60,8 +60,8 @@ export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
         <Headline result={result} />
 
         {result.verdict === "meterline" && (
-          <section className="rounded-2xl border-2 border-chart-1 bg-card p-6">
-            <h2 className="text-xl font-semibold tracking-tight">
+          <section className="border border-l-4 border-l-brand bg-card p-6">
+            <h2 className="font-display text-3xl tracking-tight">
               {money(t.totalSavingsMonthly)} a month is worth a conversation
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
@@ -76,8 +76,8 @@ export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
         )}
 
         {result.verdict === "efficient" && (
-          <section className="rounded-2xl border bg-secondary p-6">
-            <h2 className="text-lg font-semibold tracking-tight">We are not going to invent savings.</h2>
+          <section className="border bg-secondary p-6">
+            <h2 className="font-display text-3xl tracking-tight">We are not going to invent savings.</h2>
             <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
               Your setup is under {money(ASSUMPTIONS.efficientBelowUsd)} a month from optimal by our numbers, or within{" "}
               {Math.round(ASSUMPTIONS.efficientBelowPct * 100)}% of your spend. Prices change often, so the useful thing to do is
@@ -87,19 +87,17 @@ export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
         )}
 
         <section aria-labelledby="levers-h">
-          <h2 id="levers-h" className="text-xl font-semibold tracking-tight">
+          <h2 id="levers-h" className="font-display text-3xl tracking-tight">
             Where the savings come from
           </h2>
           <p className="mb-4 mt-1 text-sm text-muted-foreground">
             Applied in this order so nothing is counted twice: each lever is priced on the setup the previous one left you with.
           </p>
-          <div className="surface rounded-2xl border bg-card p-5">
-            <LeverChart totals={t.leverTotals} />
-          </div>
+          <LeverChart totals={t.leverTotals} />
         </section>
 
         <section aria-labelledby="lines-h" className="flex flex-col gap-4">
-          <h2 id="lines-h" className="text-xl font-semibold tracking-tight">
+          <h2 id="lines-h" className="font-display text-3xl tracking-tight">
             Line by line
           </h2>
           {result.lines.map((l) => (
@@ -115,7 +113,7 @@ export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
         </section>
 
         <section aria-labelledby="share-h" className="flex flex-col gap-3">
-          <h2 id="share-h" className="text-lg font-semibold tracking-tight">
+          <h2 id="share-h" className="font-display text-3xl tracking-tight">
             Share it
           </h2>
           <p className="text-sm text-muted-foreground">
@@ -135,7 +133,7 @@ export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
         </section>
 
         <section aria-labelledby="how-h" className="text-sm text-muted-foreground">
-          <h2 id="how-h" className="text-base font-semibold text-foreground">
+          <h2 id="how-h" className="font-display text-3xl tracking-tight text-foreground">
             How this was calculated
           </h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">

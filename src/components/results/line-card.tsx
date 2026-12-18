@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 export function LineCard({ line, input }: { line: LineResult; input: WorkloadLine }) {
   const moved = line.recommendedModelId !== line.currentModelId;
   return (
-    <article className="surface rounded-2xl border bg-card p-5 shadow-xs">
+    <article className="border bg-card p-5">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="font-semibold">{line.label}</h3>
