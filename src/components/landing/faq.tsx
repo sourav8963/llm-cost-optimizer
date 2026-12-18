@@ -27,7 +27,7 @@ export function Faq() {
       <h2 id="faq-h" className="text-2xl font-semibold tracking-tight">
         Questions
       </h2>
-      <div className="mt-4 divide-y rounded-2xl border bg-card">
+      <div className="mt-4 divide-y surface rounded-2xl border bg-card">
         {ITEMS.map((i) => (
           <details key={i.q} className="group p-5">
             <summary className="cursor-pointer list-none font-medium marker:hidden">{i.q}</summary>

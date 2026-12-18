@@ -106,7 +106,7 @@ export function WorkloadBuilder() {
 
   return (
     <div className="flex flex-col gap-8">
-      <section aria-labelledby="intake-h" className="rounded-2xl border bg-card p-5 shadow-xs">
+      <section aria-labelledby="intake-h" className="surface rounded-2xl border bg-card p-5 shadow-xs">
         <h2 id="intake-h" className="text-lg font-semibold tracking-tight">
           Describe it in your own words
         </h2>

@@ -93,7 +93,7 @@ export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
           <p className="mb-4 mt-1 text-sm text-muted-foreground">
             Applied in this order so nothing is counted twice: each lever is priced on the setup the previous one left you with.
           </p>
-          <div className="rounded-2xl border bg-card p-5">
+          <div className="surface rounded-2xl border bg-card p-5">
             <LeverChart totals={t.leverTotals} />
           </div>
         </section>

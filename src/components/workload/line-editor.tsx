@@ -40,7 +40,7 @@ export function LineEditor({
   const models = modelsForProvider(line.provider as Provider);
 
   return (
-    <fieldset className="rounded-2xl border bg-card p-5 shadow-xs">
+    <fieldset className="surface rounded-2xl border bg-card p-5 shadow-xs">
       <legend className="sr-only">Workload line {index + 1}</legend>
       <div className="mb-4 flex items-end justify-between gap-3">
         <div className="flex-1">

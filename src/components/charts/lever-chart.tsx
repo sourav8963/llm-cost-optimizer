@@ -20,7 +20,7 @@ export function LeverChart({ totals }: { totals: Record<LeverKey, number> }) {
               <span className="order-3 col-span-2 sm:order-none sm:col-span-1" aria-hidden>
                 <span className="block h-3 rounded-full bg-secondary">
                   <span
-                    className="block h-3 rounded-full"
+                    className="lever-bar block h-3 rounded-full"
                     style={{ width: `${Math.max((v / max) * 100, v > 0 ? 1.5 : 0)}%`, background: LEVER_COLORS[k] }}
                   />
                 </span>
