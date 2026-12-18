@@ -126,47 +126,75 @@
   --sidebar-ring: oklch(0.72 0.15 45);
 }
 
-/* Dark mode depth: ambient glow, soft gradients and orange-tinted edges. All scoped to .dark so
-   light mode is untouched. Effects are static (no animation) so they cost nothing at runtime. */
-.dark body {
+/* Depth for both themes: ambient glow, soft gradients and orange-tinted edges. Effects are static
+   (no animation) so they cost nothing at runtime. Dark values are deliberately gentle. */
+body {
   background-color: var(--background);
   background-image:
-    radial-gradient(60rem 28rem at 85% -8%, oklch(0.72 0.15 45 / 0.16), transparent 70%),
-    radial-gradient(40rem 24rem at -5% 30%, oklch(0.72 0.15 45 / 0.07), transparent 70%),
-    radial-gradient(oklch(1 0 0 / 0.05) 1px, transparent 1px);
-  background-size: auto, auto, 24px 24px;
+    radial-gradient(60rem 26rem at 90% -10%, oklch(0.72 0.15 45 / 0.1), transparent 70%),
+    radial-gradient(oklch(0 0 0 / 0.045) 1px, transparent 1px);
+  background-size: auto, 24px 24px;
   background-attachment: fixed;
 }
-.dark ::selection { background: oklch(0.72 0.15 45 / 0.45); color: #fff; }
+.dark body {
+  background-image:
+    radial-gradient(60rem 26rem at 85% -8%, oklch(0.72 0.15 45 / 0.07), transparent 70%),
+    radial-gradient(40rem 24rem at -5% 30%, oklch(0.72 0.15 45 / 0.03), transparent 70%),
+    radial-gradient(oklch(1 0 0 / 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 24px 24px;
+}
+::selection { background: oklch(0.72 0.15 45 / 0.35); }
+.dark ::selection { color: #fff; background: oklch(0.72 0.15 45 / 0.4); }
 
+.hero {
+  background-image:
+    radial-gradient(34rem 18rem at 100% 0%, oklch(0.72 0.15 45 / 0.3), transparent 70%),
+    linear-gradient(180deg, oklch(0.17 0.01 50), oklch(0 0 0));
+  box-shadow: 0 24px 50px -28px oklch(0.4 0.1 45 / 0.45);
+}
 .dark .hero {
   background-image:
-    radial-gradient(34rem 18rem at 100% 0%, oklch(0.72 0.15 45 / 0.38), transparent 70%),
-    radial-gradient(22rem 14rem at 0% 100%, oklch(0.72 0.15 45 / 0.12), transparent 70%),
-    linear-gradient(180deg, oklch(0.2 0.02 50), oklch(0.1 0 0));
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 0 0 1px oklch(0.72 0.15 45 / 0.28), 0 30px 80px -30px oklch(0.72 0.15 45 / 0.35);
+    radial-gradient(34rem 18rem at 100% 0%, oklch(0.72 0.15 45 / 0.17), transparent 70%),
+    linear-gradient(180deg, oklch(0.17 0.01 50), oklch(0.1 0 0));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 0 0 1px oklch(0.72 0.15 45 / 0.2);
 }
 
-.dark .surface {
-  background-image: linear-gradient(180deg, oklch(1 0 0 / 0.045), transparent 60%);
-  border-color: oklch(1 0 0 / 0.1);
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.07), 0 10px 30px -18px #000;
+.surface {
+  background-image: linear-gradient(180deg, oklch(0.985 0.01 55), oklch(1 0 0) 55%);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 10px 26px -18px oklch(0 0 0 / 0.18);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
+.surface:hover, .surface:focus-within {
+  border-color: oklch(0.72 0.15 45 / 0.6);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 14px 32px -16px oklch(0.6 0.15 45 / 0.35);
+}
+.dark .surface {
+  background-image: linear-gradient(180deg, oklch(1 0 0 / 0.04), transparent 60%);
+  border-color: oklch(1 0 0 / 0.1);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 10px 30px -18px #000;
+}
 .dark .surface:hover, .dark .surface:focus-within {
-  border-color: oklch(0.72 0.15 45 / 0.5);
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 0 0 1px oklch(0.72 0.15 45 / 0.15), 0 14px 40px -18px oklch(0.72 0.15 45 / 0.35);
+  border-color: oklch(0.72 0.15 45 / 0.4);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 12px 32px -20px oklch(0.72 0.15 45 / 0.2);
 }
 
+.stat-dark {
+  background-image: linear-gradient(160deg, oklch(0.24 0.01 50), oklch(0 0 0));
+  box-shadow: 0 14px 30px -18px oklch(0 0 0 / 0.55);
+}
 .dark .stat-dark {
   background-image: linear-gradient(160deg, oklch(0.24 0.01 50), oklch(0.1 0 0));
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 0 0 1px oklch(1 0 0 / 0.14);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 0 0 1px oklch(1 0 0 / 0.12);
+}
+.stat-brand {
+  background-image: linear-gradient(150deg, oklch(0.8 0.14 52), oklch(0.68 0.16 40));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.3), 0 16px 32px -18px oklch(0.6 0.16 42 / 0.55);
 }
 .dark .stat-brand {
-  background-image: linear-gradient(150deg, oklch(0.8 0.14 52), oklch(0.68 0.16 40));
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), 0 18px 50px -16px oklch(0.72 0.15 45 / 0.65);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.3), 0 12px 30px -18px oklch(0.72 0.15 45 / 0.35);
 }
-.dark .lever-bar { box-shadow: 0 0 14px oklch(0.72 0.15 45 / 0.55); }
+.lever-bar { background-image: linear-gradient(90deg, oklch(1 0 0 / 0.0), oklch(1 0 0 / 0.18)); }
+.dark .lever-bar { box-shadow: 0 0 8px oklch(0.72 0.15 45 / 0.28); }
 
 /* Smooth cross-fade when the toggle is pressed (skipped for reduced motion below). */
 body, .surface, header, footer { transition: background-color 0.25s, border-color 0.25s, color 0.25s; }
