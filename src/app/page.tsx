@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-5">
-        <section className="mt-6 rounded-3xl bg-black px-6 py-10 text-white sm:mt-10 sm:px-12 sm:py-16">
+        <section className="mt-6 rounded-3xl bg-black dark:border dark:border-white/15 px-6 py-10 text-white sm:mt-10 sm:px-12 sm:py-16">
           <p className="font-mono text-sm font-medium text-brand">Free · no login · about 90 seconds</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
             Is your LLM bill <span className="text-brand">higher</span> than it needs to be?

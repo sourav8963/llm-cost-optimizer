@@ -5,7 +5,7 @@ type Tone = "plain" | "dark" | "brand";
 
 const TONES: Record<Tone, { box: string; label: string; value: string; sub: string }> = {
   plain: { box: "border bg-card", label: "text-muted-foreground", value: "", sub: "text-muted-foreground" },
-  dark: { box: "bg-black text-white", label: "text-white/75", value: "text-white", sub: "text-white/75" },
+  dark: { box: "bg-black text-white dark:border dark:border-white/20", label: "text-white/75", value: "text-white", sub: "text-white/75" },
   brand: { box: "bg-brand text-black", label: "text-black/80", value: "text-black", sub: "text-black/80" },
 };
 
