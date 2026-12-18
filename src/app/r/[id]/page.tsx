@@ -11,9 +11,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { ASSUMPTIONS } from "@/lib/calculator/assumptions";
 import { getReport } from "@/lib/database/reports";
 import { compactMoney, money } from "@/lib/format";
+import { siteUrl } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
 
-const siteUrl = () => (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 export async function generateMetadata({ params }: PageProps<"/r/[id]">): Promise<Metadata> {
   const { id } = await params;

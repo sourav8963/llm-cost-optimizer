@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url";
 import { NextResponse } from "next/server";
 import { clientIp } from "@/lib/security/client-ip";
 import { rateLimit, type RateLimitConfig } from "@/lib/security/rate-limit";
@@ -29,7 +30,6 @@ export async function readJson(req: Request, maxBytes: number): Promise<unknown 
 }
 
 export function appUrl(req: Request): string {
-  const env = process.env.NEXT_PUBLIC_APP_URL;
-  if (env) return env.replace(/\/$/, "");
+  if (process.env.NEXT_PUBLIC_APP_URL) return siteUrl();
   return new URL(req.url).origin;
 }

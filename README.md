@@ -2,7 +2,7 @@
 
 Burnrate is a free web app from the fictional company Meterline. An engineer or founder describes their LLM workload in plain English (or fills a form), and gets a sourced cost breakdown: what they spend today, which cheaper models meet their quality bar, which pricing levers (caching, batch, routing) they are missing, and what they could save. Each report has a public share link with a preview image, and high-savings users are offered a call with Meterline.
 
-**Live demo:** https://llm-cost-optimizer-jzfe.vercel.app/ (verify the save flow works before submitting)
+**Live demo:** https://llm-cost-optimizer-wheat.vercel.app/
 **Demo video:** TODO(owner): add link
 
 ## Screenshots
