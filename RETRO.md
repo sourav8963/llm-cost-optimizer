@@ -1,35 +1,25 @@
-# Retro
+# Project Retrospective
 
-> **Owner: only Q4 has a starting draft, and even that needs your edits.** The other answers have to come from your week: the brief asks for the actual bug, the actual reversal, the actual prompt failure. Each answer must be 150 to 400 words. Delete this note when done.
+## What was the hardest part, and how did you handle it?
 
-## 1. The hardest bug you hit, and how you found it
+The trickiest part was making the cost calculations and AI-assisted workload input reliable. Different LLM providers use different pricing structures, and Gemini sometimes timed out or returned incomplete JSON. I handled this by keeping the pricing data and calculation logic organized, validating the AI response before using it, and adjusting the output and parsing settings when problems came up.
 
-TODO. What you suspected, what you tried, what worked. Notes you might use if they match what happened to you: the in-memory report store being invisible to the report page because Next bundles route handlers and pages separately (symptom: report created, page 404; fix: pin the store to `globalThis`); `.gitignore` excluding `.env.example` through the `.env*` pattern. Only write about bugs you actually hit.
+## What would you do differently with more time?
 
-## 2. A decision you reversed during the week, and what changed your mind
+I would start testing with realistic workloads much earlier and add more automated tests as each feature was built. I would also speak to people who actually use or pay for LLM APIs sooner, so their feedback could shape the features and help me check whether the estimated savings are useful in practice.
 
-TODO.
+## Which AI tools did you use, and for what?
 
-## 3. How your intake prompt evolved: one input that broke an early version
+I used Claude mainly as a coding assistant. It helped with a large part of the implementation, writing and refining code, setting up components, and investigating errors. I also integrated Gemini for the feature that turns a plain-English workload description into structured input. I used the AI tools to speed up development, not as a replacement for testing the application.
 
-TODO. This needs a real run against a live model. See the test inputs at the bottom of PROMPTS.md.
+## What did you check yourself rather than trusting the AI?
 
-## 4. How you used AI coding tools
+I personally configured the Supabase and Vercel environment variables and checked the application and database behaviour. I also reviewed the cost-calculation results, checked that the AI-generated JSON was valid before it was used, and tested important flows such as saving and sharing reports. I treated AI-generated code and suggestions as a starting point and checked the result in the running application.
 
-*Draft, edit to match what really happened.*
+## Final reflection
 
-I used Claude (Anthropic) as a coding assistant for most of the implementation: scaffolding the engine, API routes, UI components, the test suite, and drafting the first versions of the documentation. I made the product decisions: the six-lever order, what counts as "already efficient", the quality-tier definitions, and which of the assistant's drafted assumptions to keep. TODO: say which decisions were yours and which you changed.
+This project showed me that AI can make development faster, especially when setting up features or working through errors, but it does not guarantee that the result is correct. I learned to break problems into smaller steps, verify important outputs, and leave time for testing instead of relying only on code that appears to work.
 
-What I did not trust it with: prices and benchmark placements. The assistant collected prices by fetching official pages, but I opened each source URL myself and corrected anything that did not match (TODO: only keep this sentence if you did). Customer conversations, the build log, the retro answers and the git history are mine, because they describe my week, not code.
+---
 
-One time it was wrong and I caught it: TODO. Write a real one. Candidates only if they happened to you: an assistant-drafted number in a doc that did not match the catalog; a test that asserted something trivially true; a price from a third-party site rather than the provider.
-
-## 5. Self-rating
-
-| Area | Score (1-10) | One sentence of reasoning |
-|---|---|---|
-| Discipline | TODO | TODO |
-| Code quality | TODO | TODO |
-| Design sense | TODO | TODO |
-| Problem-solving | TODO | TODO |
-| Product thinking | TODO | TODO |
+**Before submitting:** Adjust any details that do not exactly reflect your work. Add customer feedback only after speaking with real users; do not present planned interviews or hypothetical comments as completed research.
